@@ -1,0 +1,171 @@
+/* calendar.css faýlynyň başyndan, stil bölümi: */
+
+.calendar-section { 
+    padding: 60px 0 80px;
+    min-height: 90vh;
+    position: relative; 
+    z-index: 1; 
+    
+    /* ✅ DOLY YZYGIDERLI GRADIENT FON ✅ */
+    background-image: url('images/background_calendar.jpg'); 
+    background-size: cover; 
+    background-attachment: fixed; 
+    background-position: center center;
+    background-color: #0a0e1a;
+}
+
+/* 🌑 ARKA FON ÜÇIN GARA GATLAK (Overlay): EDIL ESASY MENÝU ÝALY 🌑 */
+.calendar-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* 80% GARA DURYLYK (Doly garaňky stil üçin) */
+    background-color: rgba(0, 0, 0, 0.8); 
+    z-index: -1; 
+}
+
+/* Galan stiller aşakda dowam edýär... */
+.calendar-section .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    /* ... */
+}
+/* ... */
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    color: #60a5fa; 
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Kalendar esasy konteýneri */
+.calendar-container {
+    background: #111827; 
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    color: #e0e7ff;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #1f2937;
+}
+
+#monthYear {
+    font-family: 'Orbitron', sans-serif;
+    color: #60a5fa;
+    font-size: 1.8rem;
+}
+
+.calendar-header button {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    transition: color 0.3s;
+}
+
+.calendar-header button:hover {
+    color: #f59e0b;
+}
+
+/* Günleriň ady we Kalendar Setka */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+}
+
+.day-name {
+    font-weight: bold;
+    color: #60a5fa;
+    padding: 10px 0;
+    border-bottom: 2px solid #1f2937;
+    margin-bottom: 5px;
+}
+
+.days-container {
+    display: contents; /* Grid gurluşyny saklamak üçin */
+}
+
+/* Kalendar Günleri */
+.calendar-day {
+    padding: 15px 5px;
+    margin: 2px;
+    border-radius: 6px;
+    cursor: pointer;
+    position: relative;
+    font-size: 1.1rem;
+    transition: background 0.2s;
+    color: #e0e7ff; 
+}
+
+.calendar-day:hover {
+    background: #1f2937; 
+}
+
+.empty-day {
+    cursor: default;
+    background: #0d121c;
+    color: #334155;
+}
+
+/* WAKA BAR BOLAN GÜN */
+.event-day {
+    background: #2a3449; /* Waka bar bolan güni goýy reňk bilen belleýär */
+    border: 2px solid #f59e0b; /* Ýalpyldawuk sary çyzyk */
+}
+
+/* Häzirki Gün (Bugün) */
+.current-day {
+    border: 2px solid #60a5fa !important;
+    background: #2a3449;
+    font-weight: bold;
+}
+
+/* WAKA DETALLARY BÖLÜMI */
+.event-details {
+    background: #111827; 
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 30px;
+    color: #e0e7ff;
+    min-height: 100px;
+}
+
+.event-details h4 {
+    color: #f59e0b;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.event-details ul {
+    list-style: none;
+    padding: 0;
+}
+
+.event-details li {
+    background: #1f2937;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    border-left: 4px solid #60a5fa;
+}
+
+.event-details li strong {
+    color: #60a5fa;
+}

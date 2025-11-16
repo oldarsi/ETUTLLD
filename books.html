@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books - ETUTLLD</title>
+    <link rel="stylesheet" href="style.css"> 
+    <link rel="stylesheet" href="books.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container">
+            <a href="mailto:k9032431@gmail.com" class="contact-link">
+                <i class="fas fa-envelope"></i> k9032431@gmail.com
+            </a>
+            <a href="tel:+99362841261" class="contact-link">
+                <i class="fas fa-phone"></i> +993 62 841261
+            </a>
+            <a href="profile.html" class="profile-icon">
+                <i class="fas fa-user-circle"></i>
+            </a>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">ETUTLLD</div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="faculties.html" class="nav-link">Faculties</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+                <li><a href="books.html" class="nav-link active">Books</a></li> 
+                <li><a href="results.html" class="nav-link">Results</a></li>
+                <li><a href="calendar.html" class="nav-link">Calendar</a></li>
+                <li><a href="activity.html" class="nav-link">Activity</a></li>
+                <li><a href="tallants.html" class="nav-link">Tallants</a></li>
+                <li><a href="test.html" class="nav-link">Test</a></li> 
+            </ul>
+        </div>
+    </nav>
+
+    <section class="books-section">
+        <div class="container">
+            
+            <h1 class="section-title">Books</h1>
+            
+            <div class="book-categories">
+                <button class="cat-btn active" data-category="all">All Books</button>
+                <button class="cat-btn" data-category="english">English</button>
+                <button class="cat-btn" data-category="math">Mathematical Science</button>
+                <button class="cat-btn" data-category="compsci">Computer Science</button>
+                <button class="cat-btn" data-category="japanese">Japanese</button>
+                <button class="cat-btn" data-category="stories">Stories</button>
+            </div>
+            
+            <div class="book-grid">
+                <div class="book-card" data-category="math"> <div class="book-cover">
+        <img src="images/Cyber-Physical_Systems_A_Model-Based_Approach.jpg" alt="Täze Kitabyň Ady">
+    </div>
+    <div class="book-info">
+        <h3 class="book-title">Cyber-Physical Systems: AModel-Based Approac</h3>
+        <p class="book-author">By: Johan Thunberg</p>
+        <p class="book-summary">This book studies Cyber-Physical Systems (CPS), using a model-based approach to integrate computational and physical processes.</p>
+        <a href="files/Cyber-Physical_Systems_A_Model-Based_Approach.pdf" download="Cyber-Physical_Systems_A_Model-Based_Approach.pdf" class="download-btn">
+            <i class="fas fa-download"></i> Download PDF
+        </a>
+    </div>
+</div>
+                <div class="book-card" data-category="english"> <div class="book-cover">
+        <img src="images/Essential Grammar in Use 4th Edition.jpg" alt="Täze Kitabyň Ady">
+    </div>
+    <div class="book-info">
+        <h3 class="book-title">Essential Grammar in Use 4th Edition</h3>
+        <p class="book-author">By: Raymond Murphy</p>
+        <p class="book-summary">This is a popular self-study reference and practice book for elementary learners of English. It covers essential grammar points with clear explanations and practice exercises, making it ideal for building a foundational understanding.</p>
+        <a href="files/Essential Grammar in Use 4th Edition.pdf" download="Essential Grammar in Use 4th Edition.pdf" class="download-btn">
+            <i class="fas fa-download"></i> Download PDF
+        </a>
+    </div>
+</div>
+                </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 ETUTLLD. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.cat-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Aktiw düwmesini täzele
+                document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+
+                const category = this.getAttribute('data-category');
+                
+                // Kitaplary süzmek
+                document.querySelectorAll('.book-card').forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (category === 'all' || cardCategory === category) {
+                        card.style.display = 'flex'; // Görkez
+                    } else {
+                        card.style.display = 'none'; // Gizle
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

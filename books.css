@@ -1,0 +1,198 @@
+/* Bu kody books.css atly täze faýla goýuň */
+
+/* books.css faýlyndaky iň ýokarky stil bolmaly */
+
+.books-section {
+    padding: 60px 0 80px;
+    /* 👈 TÄZE GOŞULAN STILER ŞU ÝERDE 👈 */
+    background: url('../images/book_background.jpg') center center no-repeat;
+    background-size: cover; /* Suraty bütin bölümi doldurar ýaly sazlaýar */
+    background-attachment: fixed; /* Sahypany aşak sary çekenimizde surat hereket etmän galar */
+    position: relative; /* Overlay üçin gerek */
+}
+
+/* Fonuň üstündäki tekstleri has gowy okamak üçin goşmaça garaňky gatlak (overlay) */
+.books-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gara reňkli, ýöne birneme geçirijiligi bolan gatlak */
+    background: rgba(10, 14, 26, 0.85); /* 85% gara */
+    z-index: 0;
+}
+
+/* Tekstler we kartlar gatlakdan (overlay) ýokarda bolmaly */
+.books-section .container,
+.section-title,
+.book-categories,
+.book-grid {
+    position: relative;
+    z-index: 1; 
+}
+
+/* books-section galyndy stilleri (aýyrmaly däl) */
+.books-section .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ... Galyndy books.css stilleri (section-title, book-categories, we ş.m.) ... */
+
+.books-section .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    color: #e0e7ff;
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 3px solid #60a5fa;
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 10px;
+}
+
+/* ===== KATEGORIÝA DÜWMELERI ===== */
+.book-categories {
+    text-align: center;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.cat-btn {
+    background: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.cat-btn:hover, .cat-btn.active {
+    background: #60a5fa;
+    color: white;
+    border-color: #60a5fa;
+    box-shadow: 0 0 10px rgba(96, 165, 250, 0.4);
+}
+
+/* ===== KITAP KARTLARYNYŇ GRIDI ===== */
+.book-grid {
+    display: grid;
+    /* 3 sany kitap gapdalma-gapdal */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px; 
+}
+
+/* ===== KITAP KARTY ===== */
+.book-card {
+    display: flex;
+    background: #111827;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    height: 100%; /* Birmeňzeş beýiklik üçin */
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(96, 165, 250, 0.2);
+}
+
+.book-cover {
+    flex-shrink: 0; /* Uly bolmaz */
+    width: 120px;
+    height: 100%;
+    overflow: hidden;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-info {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-title {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #60a5fa;
+    margin-bottom: 5px;
+}
+
+.book-author {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    margin-bottom: 10px;
+}
+
+.book-summary {
+    font-size: 0.95rem;
+    color: #e0e7ff;
+    flex-grow: 1; /* Düwmäni aşak itmek üçin */
+    margin-bottom: 15px;
+}
+
+/* ===== YÜKLÄP ALMAK DÜWMESI ===== */
+.download-btn {
+    display: inline-block;
+    background: #0d9488; /* Ýaşyl/Mawy reňk */
+    color: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: background 0.3s, transform 0.2s;
+    text-align: center;
+}
+
+.download-btn:hover {
+    background: #0f766e;
+    transform: translateY(-1px);
+}
+
+.download-btn i {
+    margin-right: 5px;
+}
+
+/* Kiçi ekranlar üçin düzetme */
+@media (max-width: 600px) {
+    .book-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    .book-cover {
+        width: 100%;
+        height: 200px;
+    }
+    .book-author {
+        margin-bottom: 5px;
+    }
+    .download-btn {
+        width: 100%;
+    }
+}
